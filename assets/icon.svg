@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- MIT License - Copyright (c) fintonlabs.com. Five bars, one for each plug-in. -->
+<rect x="32" y="32" width="448" height="448" rx="96" fill="#2B211A"/>
+<g fill="#F3E9DC"><rect x="112" y="216" width="40" height="80"/><rect x="174" y="152" width="40" height="208"/><rect x="298" y="176" width="40" height="160"/><rect x="360" y="228" width="40" height="56"/></g>
+<rect x="236" y="104" width="40" height="304" fill="#E07A1F"/></svg>

@@ -1,0 +1,36 @@
+# Audio by Fintonlabs
+
+One small app that installs the Fintonlabs plug-ins and keeps them up to date, on Mac and Windows: [Tenet](https://github.com/justynroberts/tenet), [Sawhenge](https://github.com/justynroberts/sawhenge), [Struay](https://github.com/justynroberts/struay), [Dark Creatures](https://github.com/justynroberts/dark-creatures) and [Lothlorien](https://github.com/justynroberts/lothlorien).
+
+Tick what you want and press Install. It downloads each plug-in, puts it where your music software looks, and can fetch the piano samples Struay plays. Mac: macOS 11 or newer, Apple silicon or Intel. Windows: 10 or newer, 64-bit.
+
+## Updates
+
+With "Keep my plug-ins up to date automatically" ticked, the app checks this repository's latest release every four hours and updates the plug-ins you already have. It never adds one you did not choose, and it waits while music software is open. The only thing it contacts is GitHub, and it sends nothing about you. Untick the box and press Save to stop it.
+
+Every update list is signed, and each download has to match it. On a Mac each plug-in must also carry Fintonlabs' Apple signature. Anything that does not check out is refused.
+
+| | Mac | Windows |
+|---|---|---|
+| Plug-ins | `~/Library/Audio/Plug-Ins` | `C:\Program Files\Common Files` |
+| Struay's samples | `~/Library/Application Support/Struay` | `%APPDATA%\Struay` |
+| Settings and `updates.log` | `~/Library/Application Support/Fintonlabs` | `%APPDATA%\Fintonlabs` |
+
+## Build and test
+
+```
+cmake -B build && cmake --build build -j8
+scripts/test-install.sh "build/Installer_artefacts/Release/Audio by Fintonlabs.app/Contents/MacOS/Audio by Fintonlabs" <older feed> <newer feed>
+```
+
+## Making a release
+
+1. Put the new versions in `products.json`, and have each plug-in's notarised image in `../dist`.
+2. `scripts/package-mac.sh` signs and notarises this app.
+3. `scripts/build-windows.ps1`, on a Windows PC, builds everything for Windows.
+4. `scripts/make-feed.py <empty folder> --windows <windows-out>` collects the downloads and signs the list with the key in the Mac's keychain (`fintonlabs-update-key`). Without that key no update can ever be sent to people who already have the app, so keep a backup of it.
+5. Attach everything in that folder to one GitHub release here. Installed copies pick it up within four hours.
+
+## Credits
+
+Built with [JUCE](https://juce.com). Signatures by [Monocypher](https://monocypher.org). Typeface: Archivo, SIL Open Font License. Salamander Grand Piano by Alexander Holm, CC BY 3.0.
