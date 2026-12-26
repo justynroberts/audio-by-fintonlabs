@@ -1,12 +1,12 @@
 # Audio by Fintonlabs
 
-One small app that installs the Fintonlabs plug-ins and keeps them up to date: [Tenet](https://github.com/justynroberts/tenet), [Sawhenge](https://github.com/justynroberts/sawhenge), [Struay](https://github.com/justynroberts/struay), [Dark Creatures](https://github.com/justynroberts/dark-creatures) and [Lothlorien](https://github.com/justynroberts/lothlorien).
+One small app that installs the Fintonlabs plug-ins and keeps them up to date: [Tenet](https://github.com/justynroberts/tenet), [Sawhenge](https://github.com/justynroberts/sawhenge), [Struay](https://github.com/justynroberts/struay), [Dark Creatures](https://github.com/justynroberts/dark-creatures), [Lothlorien](https://github.com/justynroberts/lothlorien) and [Amen](https://github.com/justynroberts/amen).
 
 Tick what you want and press Install. It downloads each plug-in, puts it where your music software looks, and can fetch the piano samples Struay plays.
 
 **[Download for Mac](https://github.com/justynroberts/audio-by-fintonlabs/releases/latest/download/Audio-by-Fintonlabs-macOS.dmg)** (macOS 11 or newer, Apple silicon or Intel). Open the disk image and double-click the app.
 
-The Windows version is written but not released yet.
+**[Download for Windows](https://github.com/justynroberts/audio-by-fintonlabs/releases/latest/download/Audio-by-Fintonlabs-Windows.exe)** (Windows 10 or newer, 64-bit). It is not code-signed yet, so Windows says "Windows protected your PC": choose More info, then Run anyway.
 
 ## Updates
 
@@ -31,7 +31,7 @@ scripts/test-install.sh "build/Installer_artefacts/Release/Audio by Fintonlabs.a
 
 1. Put the new versions in `products.json`, and have each plug-in's notarised image in `../dist`.
 2. `scripts/package-mac.sh` signs and notarises this app.
-3. `scripts/build-windows.ps1`, on a Windows PC, builds everything for Windows.
+3. The Windows build workflow on each repository's `windows-build` branch builds and tests that plug-in, and here this app. Put their zips in one folder. (`scripts/build-windows.ps1` does the same on a Windows PC.)
 4. `scripts/make-feed.py <empty folder> --windows <windows-out>` collects the downloads and signs the list with the key in the Mac's keychain (`fintonlabs-update-key`). Without that key no update can ever be sent to people who already have the app, so keep a backup of it.
 5. Attach everything in that folder to one GitHub release here. Installed copies pick it up within four hours.
 

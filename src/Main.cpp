@@ -20,7 +20,7 @@ struct Look : juce::LookAndFeel_V4 {
     Look() {
         setColour(juce::ResizableWindow::backgroundColourId, col::paper);
         setColour(juce::AlertWindow::backgroundColourId, col::paper); setColour(juce::AlertWindow::textColourId, col::ink); setColour(juce::AlertWindow::outlineColourId, col::line);
-        setColour(juce::HyperlinkButton::textColourId, col::amber);
+        setColour(juce::HyperlinkButton::textColourId, col::amber); setColour(juce::ScrollBar::thumbColourId, col::off);
     }
     juce::Font getTextButtonFont(juce::TextButton&, int) override { return text(15, true); }
     juce::Font getAlertWindowTitleFont() override { return text(19, true); }
@@ -127,7 +127,7 @@ private:
 
 // ---- one plug-in in the list ----
 struct RowView : juce::Component {
-    static constexpr int height = 96;
+    static constexpr int height = 84;
     RowView() {
         tick.getProperties().set("bare", true); addAndMakeVisible(tick);
         remove.setButtonText("Remove"); addChildComponent(remove);
@@ -137,7 +137,7 @@ struct RowView : juce::Component {
         row = r; const auto id = r.p.id;
         for (const auto& t : {std::tuple{"tenet", BinaryData::thumbtenet_jpg, BinaryData::thumbtenet_jpgSize}, std::tuple{"sawhenge", BinaryData::thumbsawhenge_jpg, BinaryData::thumbsawhenge_jpgSize},
                               std::tuple{"struay", BinaryData::thumbstruay_jpg, BinaryData::thumbstruay_jpgSize}, std::tuple{"dark-creatures", BinaryData::thumbdarkcreatures_jpg, BinaryData::thumbdarkcreatures_jpgSize},
-                              std::tuple{"lothlorien", BinaryData::thumblothlorien_jpg, BinaryData::thumblothlorien_jpgSize}})
+                              std::tuple{"lothlorien", BinaryData::thumblothlorien_jpg, BinaryData::thumblothlorien_jpgSize}, std::tuple{"amen", BinaryData::thumbamen_jpg, BinaryData::thumbamen_jpgSize}})
             if (id == std::get<0>(t)) thumb = juce::ImageCache::getFromMemory(std::get<1>(t), std::get<2>(t));
         const bool current = r.now.current(r.p);
         if (first) tick.setToggleState(!current, juce::dontSendNotification); else if (current) tick.setToggleState(false, juce::dontSendNotification);
@@ -155,21 +155,26 @@ struct RowView : juce::Component {
     }
     void paint(juce::Graphics& g) override {
         g.setColour(col::line); g.fillRect(0, getHeight() - 1, getWidth(), 1);
-        const auto pic = juce::Rectangle<int>(36, 12, 112, 72);
+        const auto pic = juce::Rectangle<int>(36, 9, 104, 65);
         if (thumb.isValid()) { juce::Graphics::ScopedSaveState s(g); juce::Path clip; clip.addRoundedRectangle(pic, 4); g.reduceClipRegion(clip); g.setImageResamplingQuality(juce::Graphics::highResamplingQuality); g.drawImage(thumb, pic.toFloat(), juce::RectanglePlacement::fillDestination); }
-        const int x = 168, w = getWidth() - x - 100;
-        g.setColour(col::ink); g.setFont(text(18, true)); g.drawText(row.p.name, x, 14, w, 22, juce::Justification::centredLeft);
-        g.setFont(text(15)); g.drawText(row.p.blurb, x, 37, w, 20, juce::Justification::centredLeft);
-        g.setColour(row.now.current(row.p) ? col::good : col::quiet); g.setFont(text(14)); g.drawText(status(), x, 59, w, 18, juce::Justification::centredLeft);
+        const int x = 160, w = getWidth() - x - 100;
+        g.setColour(col::ink); g.setFont(text(18, true)); g.drawText(row.p.name, x, 9, w, 22, juce::Justification::centredLeft);
+        g.setFont(text(15)); g.drawText(row.p.blurb, x, 31, w, 20, juce::Justification::centredLeft);
+        g.setColour(row.now.current(row.p) ? col::good : col::quiet); g.setFont(text(14)); g.drawText(status(), x, 53, w, 18, juce::Justification::centredLeft);
     }
-    void resized() override { tick.setBounds(0, 0, 30, getHeight()); remove.setBounds(getWidth() - 84, 32, 84, 30); }
+    void resized() override { tick.setBounds(0, 0, 30, getHeight()); remove.setBounds(getWidth() - 86, 26, 84, 30); }
+    void focusOfChildComponentChanged(FocusChangeType) override { // tabbing to a row that is scrolled away brings it into view
+        if (auto* v = findParentComponentOfClass<juce::Viewport>(); v != nullptr && hasKeyboardFocus(true))
+            v->setViewPosition(0, juce::jlimit(juce::jmax(0, getBottom() - v->getViewHeight()), getY(), v->getViewPositionY()));
+    }
     void mouseUp(const juce::MouseEvent& e) override { if (e.eventComponent == this && tick.isEnabled() && isEnabled() && e.mouseWasClicked()) tick.triggerClick(); }
     juce::ToggleButton tick; juce::TextButton remove; juce::Image thumb; Job::Row row;
 };
 
 struct Panel : juce::Component, juce::Timer {
-    Panel(Places at, const juce::String& base, bool ignoreHosts) : job(at, base, ignoreHosts) {
+    Panel(Places at, const juce::String& base, bool ignoreHosts, int tallest) : job(at, base, ignoreHosts), maxHeight(tallest) {
         setLookAndFeel(&look);
+        shelf.setViewedComponent(&list, false); shelf.setScrollBarsShown(true, false); shelf.setScrollBarThickness(10); addAndMakeVisible(shelf);
         for (auto* b : {&go, &about}) addAndMakeVisible(b);
         go.getProperties().set("main", true); about.setButtonText("About"); about.setTitle("About this app");
         about.onClick = [this] { showAbout(); };
@@ -177,7 +182,7 @@ struct Panel : juce::Component, juce::Timer {
         samples.setButtonText("Download the piano samples Struay plays (720 MB)"); samples.setToggleState(true, juce::dontSendNotification); addChildComponent(samples);
         keep.setButtonText("Keep my plug-ins up to date automatically"); keep.setToggleState(Settings(at).autoUpdate(), juce::dontSendNotification); addAndMakeVisible(keep);
         for (auto* t : {&samples, &keep}) t->onClick = [this] { refresh(); };
-        setSize(720, 200 + 5 * RowView::height + 70); startTimerHz(20); refresh();
+        fit(6); startTimerHz(20); refresh();
     }
     ~Panel() override { setLookAndFeel(nullptr); }
 
@@ -185,24 +190,26 @@ struct Panel : juce::Component, juce::Timer {
         if (const int c = job.changes; c != seen) { seen = c; refresh(); }
         if (job.phase() == Job::Phase::working) repaint(footer());
     }
+    void fit(int count) { setSize(720, juce::jlimit(420, juce::jmax(420, maxHeight), 80 + count * RowView::height + below)); } // smaller screens scroll the list
     void refresh() {
-        const auto phase = job.phase(); const auto list = job.rows(); const bool busy = phase == Job::Phase::working;
-        while (rows.size() < (int) list.size()) {
-            auto* r = rows.add(new RowView()); addAndMakeVisible(r); r->tick.onClick = [this] { refresh(); };
+        const auto phase = job.phase(); const auto found = job.rows(); const bool busy = phase == Job::Phase::working;
+        while (rows.size() < (int) found.size()) {
+            auto* r = rows.add(new RowView()); list.addAndMakeVisible(r); r->tick.onClick = [this] { refresh(); };
             r->remove.onClick = [this, r] {
                 const auto id = r->row.p.id;
                 juce::AlertWindow::showAsync(juce::MessageBoxOptions().withTitle("Remove " + r->row.p.name + "?").withMessage("Projects that use it will not find it until you install it again.").withButton("Remove", 1).withButton("Keep it", 0).withAssociatedComponent(this),
                                              [this, id](int choice) { if (choice == 1) job.removeOne(id); });
             };
         }
+        if (rows.size() > 0) fit(rows.size());
         int ticked = 0; bool pianoMissing = false, struay = false;
-        for (int i = 0; i < rows.size() && i < (int) list.size(); ++i) {
-            rows[i]->show(list[(size_t) i], !shown); rows[i]->setEnabled(!busy); if (busy) rows[i]->tick.setEnabled(false);
+        for (int i = 0; i < rows.size() && i < (int) found.size(); ++i) {
+            rows[i]->show(found[(size_t) i], !shown); rows[i]->setEnabled(!busy); if (busy) rows[i]->tick.setEnabled(false);
             rows[i]->remove.setEnabled(!busy);
             const bool on = rows[i]->tick.getToggleState(); ticked += on;
-            if (list[(size_t) i].samplesMissing) { pianoMissing = true; struay = on || list[(size_t) i].now.version.isNotEmpty(); }
+            if (found[(size_t) i].samplesMissing) { pianoMissing = true; struay = on || found[(size_t) i].now.version.isNotEmpty(); }
         }
-        if (!list.empty()) shown = true;
+        if (!found.empty()) shown = true;
         samples.setVisible(pianoMissing && struay); samples.setEnabled(!busy); keep.setEnabled(!busy);
         const bool piano = samples.isVisible() && samples.getToggleState(), change = keep.getToggleState() != Settings(job.at).autoUpdate();
         go.setEnabled(true);
@@ -239,8 +246,10 @@ struct Panel : juce::Component, juce::Timer {
     }
     void resized() override {
         about.setBounds(getWidth() - 32 - 84, 26, 84, 30);
-        int y = 80; for (auto* r : rows) { r->setBounds(32, y, getWidth() - 64, RowView::height); y += RowView::height; }
-        y += 14; keep.setBounds(32, y, 420, 26); y += 30; samples.setBounds(32, y, 480, 26);
+        const int all = rows.size() * RowView::height, room = juce::jmin(all, getHeight() - 80 - below), w = getWidth() - 64 - (all > room ? 16 : 0);
+        shelf.setBounds(32, 80, getWidth() - 64, room); list.setSize(w, all);
+        int y = 0; for (auto* r : rows) { r->setBounds(0, y, w, RowView::height); y += RowView::height; }
+        y = 80 + room + 14; keep.setBounds(32, y, 420, 26); y += 30; samples.setBounds(32, y, 480, 26);
         go.setBounds(getWidth() - 32 - 184, getHeight() - 84 + 20, 184, 44);
     }
     void showAbout() {
@@ -255,16 +264,17 @@ struct Panel : juce::Component, juce::Timer {
         juce::DialogWindow::LaunchOptions o; o.content.setOwned(new Box()); o.content->setLookAndFeel(&look); o.dialogTitle = "About"; o.dialogBackgroundColour = col::paper; o.escapeKeyTriggersCloseButton = true; o.useNativeTitleBar = true; o.resizable = false; o.componentToCentreAround = this; o.launchAsync();
     }
 
-    Look look; Job job; juce::OwnedArray<RowView> rows; juce::TextButton go, about; juce::ToggleButton samples, keep; int seen = -1; bool shown = false;
+    static constexpr int below = 14 + 60 + 84; // the two options and the footer
+    Look look; Job job; int maxHeight; juce::Component list; juce::Viewport shelf; juce::OwnedArray<RowView> rows; juce::TextButton go, about; juce::ToggleButton samples, keep; int seen = -1; bool shown = false;
 };
 
 // ---- command line: used by the background check and by the tests ----
-struct Options { Places at = Places::standard(); juce::String base = Feed::standardBase; bool ignoreHosts = false; juce::String snapshot; juce::StringArray install; bool update = false, list = false, samples = false, enable = false, disable = false; };
+struct Options { Places at = Places::standard(); juce::String base = Feed::standardBase; bool ignoreHosts = false; juce::String snapshot; juce::StringArray install; int height = 0; bool update = false, list = false, samples = false, enable = false, disable = false; };
 inline Options parse(const juce::StringArray& a) {
     Options o; auto value = [&](const char* k) { const int i = a.indexOf(k); return i >= 0 && i + 1 < a.size() ? a[i + 1].unquoted() : juce::String(); };
     if (const auto r = value("--root"); r.isNotEmpty()) { o.at.root = juce::File(r); o.at.shared = o.at.root.getChildFile("Shared"); o.ignoreHosts = a.contains("--ignore-hosts"); }
     if (const auto f = value("--feed"); f.isNotEmpty()) o.base = f;
-    o.install = juce::StringArray::fromTokens(value("--install"), ",", ""); o.snapshot = value("--snapshot");
+    o.install = juce::StringArray::fromTokens(value("--install"), ",", ""); o.snapshot = value("--snapshot"); o.height = value("--height").getIntValue();
     o.update = a.contains("--update"); o.list = a.contains("--list"); o.samples = a.contains("--samples"); o.enable = a.contains("--enable"); o.disable = a.contains("--disable");
     return o;
 }
@@ -293,7 +303,9 @@ struct App : juce::JUCEApplication {
     bool moreThanOneInstanceAllowed() override { return false; }
     void initialise(const juce::String&) override {
         const auto o = parse(getCommandLineParameterArray());
-        window = std::make_unique<Window>(new Panel(o.at, o.base, o.ignoreHosts));
+        const auto* display = juce::Desktop::getInstance().getDisplays().getPrimaryDisplay();
+        const int screen = (display != nullptr ? display->userBounds.getHeight() : 800) - 48; // room for the title bar
+        window = std::make_unique<Window>(new Panel(o.at, o.base, o.ignoreHosts, o.height > 0 ? o.height : screen));
         if (o.snapshot.isNotEmpty()) juce::Timer::callAfterDelay(1800, [this, o] { // for checking the design without a screen
             auto* c = window->getContentComponent(); const auto image = c->createComponentSnapshot(c->getLocalBounds(), true, 2.0f);
             juce::File f(o.snapshot); f.deleteFile(); if (auto out = f.createOutputStream()) juce::PNGImageFormat().writeImageToStream(image, *out);
