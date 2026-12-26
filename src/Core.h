@@ -187,7 +187,8 @@ inline Installed look(const Product& p, const Places& at) {
     Installed s; s.complete = true;
     auto note = [&](const juce::String& v) { if (v.isNotEmpty() && (s.version.isEmpty() || v == "unknown" || compareVersions(v, s.version) < 0)) s.version = v; };
     for (const auto& f : p.files) {
-        const auto v = versionOf(at.target(f)); note(v); if (v.isEmpty()) s.complete = false;
+        const auto v = versionOf(at.target(f)); if (v.isEmpty()) s.complete = false;
+        if (v != "unknown" || at.target(f).isDirectory()) note(v); // a plain file, such as a CLAP on Windows, cannot say its version; the bundle installed with it does
         if (const auto c = at.sharedCopy(f); c != juce::File() && c.exists()) { s.shared.add(c); note(versionOf(c)); }
     }
     for (const auto& f : p.replaces) for (const auto& c : {at.target(f), at.sharedCopy(f)}) if (c != juce::File() && c.exists()) s.old.add(c);

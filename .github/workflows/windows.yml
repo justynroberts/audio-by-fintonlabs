@@ -1,0 +1,62 @@
+name: Windows build
+
+# Builds the 64-bit Windows app, tests it with a throwaway signing key, then builds the real one. Publishes nothing. Not code-signed.
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows-build]
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with a throwaway key
+        run: |
+          cmake -S . -B build -A x64
+          if ($LASTEXITCODE) { throw "configure failed" }
+          cmake --build build --config Release --target sign --parallel
+          if ($LASTEXITCODE) { throw "sign failed" }
+          $sign = (Get-ChildItem build -Recurse -Filter sign.exe | Select-Object -First 1).FullName
+          $seed = "$env:RUNNER_TEMP\seed"; $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Fill($b)
+          [IO.File]::WriteAllText($seed, [Convert]::ToHexString($b).ToLower())
+          Copy-Item src\PublicKey.h "$env:RUNNER_TEMP\PublicKey.h"
+          cmd /c "`"$sign`" public < `"$seed`" > src\PublicKey.h"
+          if ($LASTEXITCODE) { throw "test key failed" }
+          cmake --build build --config Release --target Installer --parallel
+          if ($LASTEXITCODE) { throw "build failed" }
+          New-Item -ItemType Directory "$env:RUNNER_TEMP\test" | Out-Null
+          Copy-Item "build\Installer_artefacts\Release\Audio by Fintonlabs.exe" "$env:RUNNER_TEMP\test\Audio by Fintonlabs.exe"
+          "SIGN=$sign" >> $env:GITHUB_ENV
+      - name: Test it
+        run: scripts\test-install.ps1 "$env:RUNNER_TEMP\test\Audio by Fintonlabs.exe" $env:SIGN "$env:RUNNER_TEMP\seed"
+      - name: Build the real one
+        run: |
+          Copy-Item "$env:RUNNER_TEMP\PublicKey.h" src\PublicKey.h; (Get-Item src\PublicKey.h).LastWriteTime = Get-Date
+          if (git status --porcelain -- src) { throw "source is not as committed" }
+          cmake --build build --config Release --target Installer --parallel
+          if ($LASTEXITCODE) { throw "build failed" }
+          $exe = "build\Installer_artefacts\Release\Audio by Fintonlabs.exe"
+          $raw = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($exe))
+          if ($raw -notmatch "requireAdministrator") { throw "it would not ask for administrator rights" }
+          if ($raw -match "(?i)(vcruntime|msvcp)[0-9_]*\.dll") { throw "needs a runtime people may not have" }
+          $key = [regex]::Matches((Get-Content src\PublicKey.h -Raw), "0x([0-9a-f]{2})") | ForEach-Object { [char][Convert]::ToInt32($_.Groups[1].Value, 16) }
+          if (-not $raw.Contains(-join $key)) { throw "the real key is not in the app" }
+          $v = [regex]::Match((Get-Content CMakeLists.txt -Raw), 'VERSION ([0-9]+\.[0-9]+\.[0-9]+) LANG').Groups[1].Value; if (-not $v) { throw "no version" }
+          & "$env:SystemRoot\System32\tar.exe" -a -c -f "Audio-by-Fintonlabs-$v-windows.zip" -C build\Installer_artefacts\Release "Audio by Fintonlabs.exe"
+          if ($LASTEXITCODE) { throw "tar failed" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installer-windows
+          path: |
+            *-windows.zip
+            ${{ runner.temp }}/fl/window.png
