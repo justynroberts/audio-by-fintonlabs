@@ -14,7 +14,7 @@ if(FL_JUCE_PATH)
     add_subdirectory("${FL_JUCE_PATH}" juce EXCLUDE_FROM_ALL)
 else()
     include(FetchContent)
-    FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.9 GIT_SHALLOW TRUE)
+    FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 2c30378c68f3a28774cb91b27bd2321992767d96)
     FetchContent_MakeAvailable(JUCE)
 endif()
 

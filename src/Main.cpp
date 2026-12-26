@@ -233,7 +233,7 @@ struct Panel : juce::Component, juce::Timer {
         auto f = footer().reduced(32, 0); f.removeFromRight(200);
         const bool busy = phase == Job::Phase::working; const auto m = job.message();
         g.setFont(text(15)); g.setColour(job.failed() ? col::bad : phase == Job::Phase::done ? col::good : col::quiet);
-        const auto idle = "Installs for you on this " + juce::String(JUCE_MAC ? "Mac" : "PC") + ". Close your music software first.";
+        const auto idle = "Installs for you on this " + juce::String(juce::String(Feed::platform) == "mac" ? "Mac" : "PC") + ". Close your music software first.";
         g.drawFittedText(m.isEmpty() ? idle : m, f.removeFromTop(busy ? 48 : 84), juce::Justification::centredLeft, 3, 1.0f);
         if (busy) { const auto bar = f.removeFromTop(6).toFloat(); g.setColour(col::line); g.fillRoundedRectangle(bar, 3); g.setColour(col::amber); g.fillRoundedRectangle(bar.withWidth(juce::jmax(6.0f, bar.getWidth() * (float) juce::jlimit(0.0, 1.0, job.progress.load()))), 3); }
     }
