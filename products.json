@@ -6,7 +6,7 @@
     { "id": "struay", "name": "Struay", "version": "0.2.0", "blurb": "Grand piano that dissolves into grain clouds", "samples": true, "bundles": ["Struay.vst3"] },
     { "id": "dark-creatures", "name": "Dark Creatures", "version": "0.7.0", "blurb": "Lo-fi synth that plays its own knobs", "bundles": ["Dark Creatures.vst3", "Dark Creatures.component"] },
     { "id": "lothlorien", "name": "Lothlorien", "version": "0.1.0", "blurb": "Reverb from practical rooms to ethereal washes", "bundles": ["Lothlorien.vst3", "Lothlorien.clap"] },
-    { "id": "amen", "name": "Amen", "version": "0.1.0", "blurb": "Chops drum breaks into jungle and drum and bass", "bundles": ["Amen.vst3", "Amen.component"] },
+    { "id": "amen", "name": "Amen", "version": "0.2.0", "blurb": "Chops drum breaks into jungle and drum and bass", "bundles": ["Amen.vst3", "Amen.component"] },
     { "id": "chordblueprint", "name": "ChordBlueprint", "version": "0.2.0", "blurb": "Writes chord progressions for your other instruments", "replaces": ["Scaleprint.vst3", "Scaleprint.component", "Scaleprint MIDI FX.component", "Scaleprint MIDI FX.clap"], "bundles": ["ChordBlueprint.vst3", "ChordBlueprint.component", "ChordBlueprint MIDI FX.component", "ChordBlueprint MIDI FX.clap"] }
   ]
 }
