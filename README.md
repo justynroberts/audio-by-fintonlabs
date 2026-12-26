@@ -1,8 +1,12 @@
 # Audio by Fintonlabs
 
-One small app that installs the Fintonlabs plug-ins and keeps them up to date, on Mac and Windows: [Tenet](https://github.com/justynroberts/tenet), [Sawhenge](https://github.com/justynroberts/sawhenge), [Struay](https://github.com/justynroberts/struay), [Dark Creatures](https://github.com/justynroberts/dark-creatures) and [Lothlorien](https://github.com/justynroberts/lothlorien).
+One small app that installs the Fintonlabs plug-ins and keeps them up to date: [Tenet](https://github.com/justynroberts/tenet), [Sawhenge](https://github.com/justynroberts/sawhenge), [Struay](https://github.com/justynroberts/struay), [Dark Creatures](https://github.com/justynroberts/dark-creatures) and [Lothlorien](https://github.com/justynroberts/lothlorien).
 
-Tick what you want and press Install. It downloads each plug-in, puts it where your music software looks, and can fetch the piano samples Struay plays. Mac: macOS 11 or newer, Apple silicon or Intel. Windows: 10 or newer, 64-bit.
+Tick what you want and press Install. It downloads each plug-in, puts it where your music software looks, and can fetch the piano samples Struay plays.
+
+**[Download for Mac](https://github.com/justynroberts/audio-by-fintonlabs/releases/latest/download/Audio-by-Fintonlabs-macOS.dmg)** (macOS 11 or newer, Apple silicon or Intel). Open the disk image and double-click the app.
+
+The Windows version is written but not released yet.
 
 ## Updates
 
