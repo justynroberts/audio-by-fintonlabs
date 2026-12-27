@@ -47,12 +47,15 @@ for p in [want["app"]] + want["products"]:
     if a.windows and (w := windows(p)): e["windows"] = w
     if is_app: feed["app"] = e
     else: feed["products"].append(e)
-# the two files people download by hand keep the same name for ever, so links to releases/latest never break
+# the files people download by hand keep the same name for ever, so links to releases/latest never break
 app_image = pathlib.Path(a.dist) / f"Audio-by-Fintonlabs-{want['app']['version']}-macOS.dmg"
 if app_image.exists(): shutil.copy(app_image, out / "Audio-by-Fintonlabs-macOS.dmg")
 if "windows" in feed["app"]:
     import zipfile
     (out / "Audio-by-Fintonlabs-Windows.exe").write_bytes(zipfile.ZipFile(out / feed["app"]["windows"]["file"]).read("Audio by Fintonlabs.exe"))
+# and one per plug-in for Windows, for people who would rather copy it in themselves
+for e in feed["products"]:
+    if "windows" in e: shutil.copy(out / e["windows"]["file"], out / f"{e['name'].replace(' ', '-')}-Windows.zip")
 listing = out / "updates.json"; listing.write_text(json.dumps(feed, indent=1) + "\n")
 with tempfile.TemporaryDirectory() as t:
     run("cc", "-O2", "-c", HERE / "third_party/monocypher/monocypher.c", "-o", f"{t}/m.o"); run("c++", "-O2", "-std=c++17", HERE / "tools/sign.cpp", f"{t}/m.o", "-o", f"{t}/sign")
