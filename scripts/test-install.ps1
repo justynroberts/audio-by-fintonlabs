@@ -7,7 +7,7 @@ $w = Join-Path $env:RUNNER_TEMP "fl"; New-Item -ItemType Directory -Force $w | O
 function Ok($name, $good) { if ($good) { Write-Host "ok    $name" } else { Write-Host "FAIL  $name"; $script:bad++ } }
 function App([string]$with) { $p = Start-Process $App -ArgumentList $with -PassThru; if (-not $p.WaitForExit(90000)) { $p.Kill(); Write-Host "timed out: $with"; return 99 }; return $p.ExitCode }
 function SignList($dir) { # the bytes must be exactly what was signed
-    $sig = cmd /c "`"$Sign`" file `"$dir\updates.json`" < `"$Seed`""; if ($LASTEXITCODE -ne 0) { throw "signing failed" }; [IO.File]::WriteAllText("$dir\updates.json.sig", $sig)
+    $sig = cmd /c "`"$Sign`" file `"$dir\updates.json`" < `"$Seed`""; if ($LASTEXITCODE -ne 0) { throw "signing failed" }; [IO.File]::WriteAllText("$dir\updates.json.sig2", $sig)
 }
 function Feed($dir, $version, $serial) {
     New-Item -ItemType Directory -Force "$dir\stage\Demo.vst3\Contents\x86_64-win", "$dir\stage\Demo.vst3\Contents\Resources" | Out-Null

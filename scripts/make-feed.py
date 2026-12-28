@@ -4,7 +4,9 @@
   make-feed.py <out folder> [--dist <folder of notarised .dmg files>] [--windows <folder from build-windows.ps1>] [--products <json>]
 
 Mac bundles are taken from the notarised disk images, so what people install is what Apple checked.
-The signing key is read from the login keychain (item: fintonlabs-update-key).
+The list is signed twice, with keys from the login keychain:
+  updates.json.sig2  fintonlabs-update-key-2, the key that version 1.4 and later trust
+  updates.json.sig   fintonlabs-update-key, the first key, which only moves copies older than 1.4 on to a newer app
 """
 import argparse, hashlib, json, pathlib, shutil, subprocess, sys, tempfile, time
 
@@ -59,8 +61,10 @@ for e in feed["products"]:
 listing = out / "updates.json"; listing.write_text(json.dumps(feed, indent=1) + "\n")
 with tempfile.TemporaryDirectory() as t:
     run("cc", "-O2", "-c", HERE / "third_party/monocypher/monocypher.c", "-o", f"{t}/m.o"); run("c++", "-O2", "-std=c++17", HERE / "tools/sign.cpp", f"{t}/m.o", "-o", f"{t}/sign")
-    key = subprocess.run(["security", "find-generic-password", "-s", "fintonlabs-update-key", "-w"], check=True, capture_output=True).stdout
-    public = subprocess.run([f"{t}/sign", "public"], input=key, check=True, capture_output=True).stdout.decode()
-    if public != (HERE / "src/PublicKey.h").read_text(): sys.exit("the key in the keychain is not the one the app trusts")
-    (out / "updates.json.sig").write_bytes(subprocess.run([f"{t}/sign", "file", str(listing)], input=key, check=True, capture_output=True).stdout)
+    trusted = {"sig2": (HERE / "src/PublicKey.h").read_text(), "sig": "0x56,0xef,0x37,0xf9,0xeb,0x9e,0x23,0xab,0xe9,0x35,0x68,0xbc,0xe9,0x30,0xe1,0x70,0x9b,0xb7,0x97,0x7e,0x44,0x42,0xb0,0xc6,0xb0,0x86,0x82,0x87,0x27,0xa4,0x60,0x05"}
+    for ending, item in (("sig2", "fintonlabs-update-key-2"), ("sig", "fintonlabs-update-key")):
+        key = subprocess.run(["security", "find-generic-password", "-s", item, "-w"], check=True, capture_output=True).stdout
+        public = subprocess.run([f"{t}/sign", "public"], input=key, check=True, capture_output=True).stdout.decode()
+        if trusted[ending].replace(" ", "") not in public.replace(" ", ""): sys.exit(f"{item} in the keychain is not the key the app trusts")
+        (out / f"updates.json.{ending}").write_bytes(subprocess.run([f"{t}/sign", "file", str(listing)], input=key, check=True, capture_output=True).stdout)
 print(f"{len(feed['products'])} products, {sum(f.stat().st_size for f in out.iterdir()) / 1e6:.0f} MB in {out}")

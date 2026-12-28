@@ -21,8 +21,9 @@ struct Product {
 };
 
 // ---- the update list ------------------------------------------------------
-// updates.json names every plug-in, its version and its download, with a checksum for each. updates.json.sig signs it
+// updates.json names every plug-in, its version and its download, with a checksum for each. updates.json.sig2 signs it
 // with Fintonlabs' own key, so a changed list or a swapped download is refused wherever it came from.
+// (updates.json.sig is the same list signed with the first key, which only versions before 1.4 trust.)
 struct Feed {
     static constexpr const char* standardBase = "https://github.com/justynroberts/audio-by-fintonlabs/releases/latest/download/";
    #if JUCE_MAC
@@ -49,7 +50,7 @@ struct Feed {
     }
 
     juce::Result load(juce::int64 lowestSerial) {
-        const auto a = open("updates.json"), b = open("updates.json.sig");
+        const auto a = open("updates.json"), b = open("updates.json.sig2");
         if (a == nullptr || b == nullptr) return juce::Result::fail("Could not reach the plug-in list. Check your internet connection and try again.");
         juce::MemoryBlock text; a->readIntoMemoryBlock(text, 1 << 20);
         if (!signatureIsGood(text, b->readEntireStreamAsString())) return juce::Result::fail("The plug-in list did not pass its security check, so nothing was changed.");

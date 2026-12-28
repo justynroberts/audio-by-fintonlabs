@@ -32,7 +32,7 @@ scripts/test-install.sh "build/Installer_artefacts/Release/Audio by Fintonlabs.a
 1. Put the new versions in `products.json`, and have each plug-in's notarised image in `../dist`.
 2. `scripts/package-mac.sh` signs and notarises this app.
 3. The Windows build workflow on each repository's `windows-build` branch builds and tests that plug-in, and here this app. Put their zips in one folder. (`scripts/build-windows.ps1` does the same on a Windows PC.)
-4. `scripts/make-feed.py <empty folder> --windows <windows-out>` collects the downloads and signs the list with the key in the Mac's keychain (`fintonlabs-update-key`). Without that key no update can ever be sent to people who already have the app, so keep a backup of it.
+4. `scripts/make-feed.py <empty folder> --windows <windows-out>` collects the downloads and signs the list with two keys in the Mac's keychain. `fintonlabs-update-key-2` is the one the app trusts: without it no update can ever be sent to people who already have the app, so keep a backup of it. `fintonlabs-update-key` is the first key, replaced in 1.4.0, and is there only so that older copies can still update themselves.
 5. Attach everything in that folder to one GitHub release here. Installed copies pick it up within four hours.
 
 ## Credits

@@ -23,8 +23,8 @@ cp -R "$NEW" "$W/f1"; sed -i '' 's/"version": "/"version": "9/' "$W/f1/updates.j
 app b --feed "$W/f1" --install tenet | grep -q "security check"; ok "refuses an edited list" $? 0
 cp -R "$NEW" "$W/f2"; z=$(ls "$W"/f2/Tenet-*-mac.zip); printf 'X' | dd of="$z" bs=1 seek=5000 conv=notrunc 2>/dev/null
 app b --feed "$W/f2" --install tenet | grep -q "did not arrive intact"; ok "refuses a changed download" $? 0
-cp -R "$NEW" "$W/f3"; rm -f "$W/f3/updates.json.sig"; app b --feed "$W/f3" --install tenet | grep -q "Could not reach"; ok "refuses an unsigned list" $? 0
-cp -R "$NEW" "$W/f4"; printf '%0128d' 0 > "$W/f4/updates.json.sig"; app b --feed "$W/f4" --install tenet | grep -q "security check"; ok "refuses a made-up signature" $? 0
+cp -R "$NEW" "$W/f3"; rm -f "$W/f3/updates.json.sig2"; app b --feed "$W/f3" --install tenet | grep -q "Could not reach"; ok "refuses an unsigned list" $? 0
+cp -R "$NEW" "$W/f4"; printf '%0128d' 0 > "$W/f4/updates.json.sig2"; app b --feed "$W/f4" --install tenet | grep -q "security check"; ok "refuses a made-up signature" $? 0
 ok "nothing was installed by any of those" "$(find "$W/b" -name '*.vst3' 2>/dev/null | wc -l | xargs)" "0"
 
 mkdir -p "$W/c/Fintonlabs"; app c --feed "$OLD" --install sawhenge >/dev/null; echo '{"autoUpdate": false, "serial": 1}' > "$W/c/Fintonlabs/installer.json"
