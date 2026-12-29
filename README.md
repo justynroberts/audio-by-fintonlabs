@@ -1,6 +1,8 @@
 # Audio by Fintonlabs
 
-One small app that installs the Fintonlabs plug-ins and keeps them up to date: [Tenet](https://github.com/justynroberts/tenet), [Sawhenge](https://github.com/justynroberts/sawhenge), [Struay](https://github.com/justynroberts/struay), [Dark Creatures](https://github.com/justynroberts/dark-creatures), [Lothlorien](https://github.com/justynroberts/lothlorien), [Amen](https://github.com/justynroberts/amen), [ChordBlueprint](https://github.com/justynroberts/ChordBlueprint), [Headcase](https://github.com/justynroberts/headcase) and [Windscale](https://github.com/justynroberts/windscale).
+One small app that installs the Fintonlabs plug-ins and keeps them up to date: [Tenet](https://github.com/justynroberts/tenet), [Sawhenge](https://github.com/justynroberts/sawhenge), [Struay](https://github.com/justynroberts/struay), [Dark Creatures](https://github.com/justynroberts/dark-creatures), [Lothlorien](https://github.com/justynroberts/lothlorien), [Amen](https://github.com/justynroberts/amen), [Headcase](https://github.com/justynroberts/headcase), [Windscale](https://github.com/justynroberts/windscale) and [Minim](https://github.com/justynroberts/minim).
+
+[ChordBlueprint](https://github.com/justynroberts/ChordBlueprint) left the app in 1.6.0. A copy you already have stays where it is and keeps working, but it is no longer updated or listed here; get it from its own repository.
 
 Tick what you want and press Install. It downloads each plug-in, puts it where your music software looks, and can fetch the piano samples Struay plays.
 
