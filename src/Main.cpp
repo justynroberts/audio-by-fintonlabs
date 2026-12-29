@@ -138,7 +138,8 @@ struct RowView : juce::Component {
         for (const auto& t : {std::tuple{"tenet", BinaryData::thumbtenet_jpg, BinaryData::thumbtenet_jpgSize}, std::tuple{"sawhenge", BinaryData::thumbsawhenge_jpg, BinaryData::thumbsawhenge_jpgSize},
                               std::tuple{"struay", BinaryData::thumbstruay_jpg, BinaryData::thumbstruay_jpgSize}, std::tuple{"dark-creatures", BinaryData::thumbdarkcreatures_jpg, BinaryData::thumbdarkcreatures_jpgSize},
                               std::tuple{"lothlorien", BinaryData::thumblothlorien_jpg, BinaryData::thumblothlorien_jpgSize}, std::tuple{"amen", BinaryData::thumbamen_jpg, BinaryData::thumbamen_jpgSize},
-                              std::tuple{"chordblueprint", BinaryData::thumbchordblueprint_jpg, BinaryData::thumbchordblueprint_jpgSize}, std::tuple{"headcase", BinaryData::thumbheadcase_jpg, BinaryData::thumbheadcase_jpgSize}})
+                              std::tuple{"chordblueprint", BinaryData::thumbchordblueprint_jpg, BinaryData::thumbchordblueprint_jpgSize}, std::tuple{"headcase", BinaryData::thumbheadcase_jpg, BinaryData::thumbheadcase_jpgSize},
+                              std::tuple{"windscale", BinaryData::thumbwindscale_jpg, BinaryData::thumbwindscale_jpgSize}})
             if (id == std::get<0>(t)) thumb = juce::ImageCache::getFromMemory(std::get<1>(t), std::get<2>(t));
         const bool current = r.now.current(r.p);
         if (first) tick.setToggleState(!current, juce::dontSendNotification); else if (current) tick.setToggleState(false, juce::dontSendNotification);
@@ -183,7 +184,7 @@ struct Panel : juce::Component, juce::Timer {
         samples.setButtonText("Download the piano samples Struay plays (720 MB)"); samples.setToggleState(true, juce::dontSendNotification); addChildComponent(samples);
         keep.setButtonText("Keep my plug-ins up to date automatically"); keep.setToggleState(Settings(at).autoUpdate(), juce::dontSendNotification); addAndMakeVisible(keep);
         for (auto* t : {&samples, &keep}) t->onClick = [this] { refresh(); };
-        fit(8); startTimerHz(20); refresh();
+        fit(9); startTimerHz(20); refresh();
     }
     ~Panel() override { setLookAndFeel(nullptr); }
 

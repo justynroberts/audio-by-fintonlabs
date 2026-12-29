@@ -1,5 +1,5 @@
 {
-  "app": { "id": "app", "name": "Audio by Fintonlabs", "version": "1.4.0" },
+  "app": { "id": "app", "name": "Audio by Fintonlabs", "version": "1.5.0" },
   "products": [
     { "id": "tenet", "name": "Tenet", "version": "0.9.0", "blurb": "Wavetable synth with a pattern generator", "replaces": ["FinTrance.vst3", "FinTrance.component"], "bundles": ["Tenet.vst3", "Tenet.component"] },
     { "id": "sawhenge", "name": "Sawhenge", "version": "0.5.0", "blurb": "Supersaw synth, up to 2,048 saws a note", "bundles": ["Sawhenge.vst3", "Sawhenge.component"] },
@@ -8,6 +8,7 @@
     { "id": "lothlorien", "name": "Lothlorien", "version": "0.1.0", "blurb": "Reverb from practical rooms to ethereal washes", "bundles": ["Lothlorien.vst3", "Lothlorien.clap"] },
     { "id": "amen", "name": "Amen", "version": "0.3.0", "blurb": "Chops drum breaks into jungle and drum and bass", "bundles": ["Amen.vst3", "Amen.component"] },
     { "id": "chordblueprint", "name": "ChordBlueprint", "version": "0.2.0", "blurb": "Writes chord progressions for your other instruments", "replaces": ["Scaleprint.vst3", "Scaleprint.component", "Scaleprint MIDI FX.component", "Scaleprint MIDI FX.clap"], "bundles": ["ChordBlueprint.vst3", "ChordBlueprint.component", "ChordBlueprint MIDI FX.component", "ChordBlueprint MIDI FX.clap"] },
-    { "id": "headcase", "name": "Headcase", "version": "0.1.0", "blurb": "Moves sounds around, over and through your head", "bundles": ["Headcase.vst3", "Headcase.component"] }
+    { "id": "headcase", "name": "Headcase", "version": "0.1.0", "blurb": "Moves sounds around, over and through your head", "bundles": ["Headcase.vst3", "Headcase.component"] },
+    { "id": "windscale", "name": "Windscale", "version": "0.2.0", "blurb": "Every key plays a chord, with progressions to start from", "bundles": ["Windscale.vst3", "Windscale.component", "Windscale MIDI FX.component", "Windscale.clap"] }
   ]
 }
