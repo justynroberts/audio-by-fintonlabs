@@ -9,6 +9,6 @@
     { "id": "amen", "name": "Amen", "version": "0.3.0", "blurb": "Chops drum breaks into jungle and drum and bass", "bundles": ["Amen.vst3", "Amen.component"] },
     { "id": "headcase", "name": "Headcase", "version": "0.1.0", "blurb": "Moves sounds around, over and through your head", "bundles": ["Headcase.vst3", "Headcase.component"] },
     { "id": "windscale", "name": "Windscale", "version": "0.2.0", "blurb": "Every key plays a chord, with progressions to start from", "bundles": ["Windscale.vst3", "Windscale.component", "Windscale MIDI FX.component", "Windscale.clap"] },
-    { "id": "minim", "name": "Minim", "version": "0.2.0", "blurb": "Pattern arpeggiator that plays your other instruments", "bundles": ["Minim.vst3", "Minim.component"] }
+    { "id": "minim", "name": "Minim", "version": "0.4.0", "blurb": "Pattern arpeggiator that plays your other instruments", "bundles": ["Minim.vst3", "Minim.component"] }
   ]
 }
