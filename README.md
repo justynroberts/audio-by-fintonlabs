@@ -1,6 +1,6 @@
 # Audio by Fintonlabs
 
-One small app that installs the Fintonlabs plug-ins and keeps them up to date: [Tenet](https://github.com/justynroberts/tenet), [Sawhenge](https://github.com/justynroberts/sawhenge), [Struay](https://github.com/justynroberts/struay), [Dark Creatures](https://github.com/justynroberts/dark-creatures), [Lothlorien](https://github.com/justynroberts/lothlorien), [Amen](https://github.com/justynroberts/amen), [Headcase](https://github.com/justynroberts/headcase), [Windscale](https://github.com/justynroberts/windscale) and [Minim](https://github.com/justynroberts/minim).
+One small app that installs the Fintonlabs plug-ins and keeps them up to date: [Tenet](https://github.com/justynroberts/tenet), [Sawhenge](https://github.com/justynroberts/sawhenge), [Struay](https://github.com/justynroberts/struay), [Dark Creatures](https://github.com/justynroberts/dark-creatures), [Lothlorien](https://github.com/justynroberts/lothlorien), [Amen](https://github.com/justynroberts/amen), [Headcase](https://github.com/justynroberts/headcase), [Windscale](https://github.com/justynroberts/windscale), [Minim](https://github.com/justynroberts/minim) and [KickAss](https://github.com/justynroberts/kickass).
 
 [ChordBlueprint](https://github.com/justynroberts/ChordBlueprint) left the app in 1.6.0. A copy you already have stays where it is and keeps working, but it is no longer updated or listed here; get it from its own repository.
 

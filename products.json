@@ -1,5 +1,5 @@
 {
-  "app": { "id": "app", "name": "Audio by Fintonlabs", "version": "1.6.0" },
+  "app": { "id": "app", "name": "Audio by Fintonlabs", "version": "1.7.0" },
   "products": [
     { "id": "tenet", "name": "Tenet", "version": "0.9.0", "blurb": "Wavetable synth with a pattern generator", "replaces": ["FinTrance.vst3", "FinTrance.component"], "bundles": ["Tenet.vst3", "Tenet.component"] },
     { "id": "sawhenge", "name": "Sawhenge", "version": "0.5.0", "blurb": "Supersaw synth, up to 2,048 saws a note", "bundles": ["Sawhenge.vst3", "Sawhenge.component"] },
@@ -9,6 +9,7 @@
     { "id": "amen", "name": "Amen", "version": "0.3.0", "blurb": "Chops drum breaks into jungle and drum and bass", "bundles": ["Amen.vst3", "Amen.component"] },
     { "id": "headcase", "name": "Headcase", "version": "0.1.0", "blurb": "Moves sounds around, over and through your head", "bundles": ["Headcase.vst3", "Headcase.component"] },
     { "id": "windscale", "name": "Windscale", "version": "0.2.0", "blurb": "Every key plays a chord, with progressions to start from", "bundles": ["Windscale.vst3", "Windscale.component", "Windscale MIDI FX.component", "Windscale.clap"] },
-    { "id": "minim", "name": "Minim", "version": "0.5.0", "blurb": "Pattern arpeggiator that plays your other instruments", "bundles": ["Minim.vst3", "Minim.component"] }
+    { "id": "minim", "name": "Minim", "version": "0.5.0", "blurb": "Pattern arpeggiator that plays your other instruments", "bundles": ["Minim.vst3", "Minim.component"] },
+    { "id": "kickass", "name": "KickAss", "version": "0.1.0", "blurb": "Kick drum synth with samples and drawable envelopes", "bundles": ["KickAss.vst3", "KickAss.component"] }
   ]
 }
