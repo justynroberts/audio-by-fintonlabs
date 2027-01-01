@@ -141,7 +141,8 @@ struct RowView : juce::Component {
                               std::tuple{"headcase", BinaryData::thumbheadcase_jpg, BinaryData::thumbheadcase_jpgSize},
                               std::tuple{"windscale", BinaryData::thumbwindscale_jpg, BinaryData::thumbwindscale_jpgSize},
                               std::tuple{"minim", BinaryData::thumbminim_jpg, BinaryData::thumbminim_jpgSize},
-                              std::tuple{"kickass", BinaryData::thumbkickass_jpg, BinaryData::thumbkickass_jpgSize}})
+                              std::tuple{"kickass", BinaryData::thumbkickass_jpg, BinaryData::thumbkickass_jpgSize},
+                              std::tuple{"clinkey", BinaryData::thumbclinkey_jpg, BinaryData::thumbclinkey_jpgSize}})
             if (id == std::get<0>(t)) thumb = juce::ImageCache::getFromMemory(std::get<1>(t), std::get<2>(t));
         const bool current = r.now.current(r.p);
         if (first) tick.setToggleState(!current, juce::dontSendNotification); else if (current) tick.setToggleState(false, juce::dontSendNotification);
@@ -186,7 +187,7 @@ struct Panel : juce::Component, juce::Timer {
         samples.setButtonText("Download the piano samples Struay plays (720 MB)"); samples.setToggleState(true, juce::dontSendNotification); addChildComponent(samples);
         keep.setButtonText("Keep my plug-ins up to date automatically"); keep.setToggleState(Settings(at).autoUpdate(), juce::dontSendNotification); addAndMakeVisible(keep);
         for (auto* t : {&samples, &keep}) t->onClick = [this] { refresh(); };
-        fit(10); startTimerHz(20); refresh();
+        fit(11); startTimerHz(20); refresh();
     }
     ~Panel() override { setLookAndFeel(nullptr); }
 
